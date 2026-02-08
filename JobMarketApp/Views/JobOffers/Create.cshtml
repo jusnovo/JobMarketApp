@@ -1,0 +1,84 @@
+﻿@model JobMarketApp.Models.JobOffer
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>JobOffer</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Level" class="control-label">Poziom</label>
+                <select asp-for="Level" class="form-control"asp-items="Html.GetEnumSelectList<JobMarketApp.Models.JobLevel>()"></select>
+                <span asp-validation-for="Level" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Salary Min</label>
+                <input type="text" name="SalaryMin" class="form-control" value="@Model?.SalaryMin" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Salary Max</label>
+                <input type="text" name="SalaryMax" class="form-control" value="@Model?.SalaryMax" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CompanyID" class="control-label">Company</label>
+                <select asp-for="CompanyID" class ="form-control" asp-items="ViewBag.CompanyID"></select>
+            </div>
+
+            <div class="form-group mb-3 p-3 border rounded bg-light">
+                <label class="control-label fw-bold mb-2">Choose technologies:</label>
+                <div class="row">
+                    @if (ViewBag.Technologies != null)
+                    {
+                        foreach (var tech in ViewBag.Technologies as List<JobMarketApp.Models.Technology>)
+                        {
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="selectedTechs" value="@tech.Id" id="tech_@tech.Id">
+                                    <label class="form-check-label" for="tech_@tech.Id">
+                                        @tech.Name
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,106 @@
+﻿@model JobMarketApp.Models.JobOffer
+
+@{
+    ViewData["Title"] = "Edit";
+    var selectedIds = ViewBag.SelectedTechIds as List<int> ?? new List<int>();
+}
+
+<h1>Edit</h1>
+
+<h4>JobOffer</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="JobOffers" asp-action="EditConfirmed" asp-route-id="@Model.Id" method="post">
+
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="DatePosted" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Level" class="control-label"></label>
+                <select asp-for="Level" class="form-control">
+                    <option value="Trainee">Trainee</option>
+                    <option value="Junior">Junior</option>
+                    <option value="Mid">Mid</option>
+                    <option value="Senior">Senior</option>
+                    <option value="Lead">Lead</option>
+                    <option value="Head">Head</option>
+                </select>
+                <span asp-validation-for="Level" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Salary Min</label>
+                <input type="text" name="SalaryMin" class="form-control"
+                       value="@Model.SalaryMin" />
+                <span asp-validation-for="SalaryMin" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Salary Max</label>
+                <input type="text" name="SalaryMax" class="form-control"
+                       value="@Model.SalaryMax" />
+                <span asp-validation-for="SalaryMax" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CompanyID" class="control-label">Company</label>
+                <select asp-for="CompanyID" class="form-control" asp-items="ViewBag.CompanyID"></select>
+                <span asp-validation-for="CompanyID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3 p-3 border rounded bg-light">
+                <label class="control-label fw-bold mb-2">Technologies:</label>
+                <div class="row">
+                    @if (ViewBag.Technologies != null)
+                    {
+                        foreach (var tech in ViewBag.Technologies as List<JobMarketApp.Models.Technology>)
+                        {
+                            // Sprawdzam, czy Id tej technologii jest na liscie selectedIds
+                            bool isChecked = selectedIds.Contains(tech.Id);
+
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="selectedTechs"
+                                           value="@tech.Id" id="tech_@tech.Id" @(isChecked ? "checked" : "")>
+                                    <label class="form-check-label" for="tech_@tech.Id">
+                                        @tech.Name
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

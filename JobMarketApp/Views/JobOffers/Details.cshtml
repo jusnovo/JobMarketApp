@@ -1,0 +1,60 @@
+﻿@model JobMarketApp.Models.JobOffer
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Job Offer Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+
+        <dt class="col-sm-2">Title</dt>
+        <dd class="col-sm-10">@Model.Title</dd>
+
+        <dt class="col-sm-2">Level</dt>
+        <dd class="col-sm-10">@Model.Level</dd>
+
+        <dt class="col-sm-2">Description</dt>
+        <dd class="col-sm-10">@Model.Description</dd>
+
+        <dt class="col-sm-2">SalaryMin</dt>
+        <dd class="col-sm-10">@Model.SalaryMin</dd>
+
+        <dt class="col-sm-2">SalaryMax</dt>
+        <dd class="col-sm-10">@Model.SalaryMax</dd>
+
+        <dt class="col-sm-2">Company</dt>
+        <dd class="col-sm-10">@Model.Company?.Name</dd>
+
+        <dt class="col-sm-2">Technologies</dt>
+        <dd class="col-sm-10">
+            @if (Model.Technologies != null && Model.Technologies.Any())
+            {
+                <ul class="list-inline">
+                    @foreach (var tech in Model.Technologies)
+                    {
+                        <li class="list-inline-item">
+                            <span class="badge bg-secondary">@tech.Name</span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span>No technologies assigned</span>
+            }
+        </dd>
+
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning ms-2">Edit</a>
+    }
+</div>

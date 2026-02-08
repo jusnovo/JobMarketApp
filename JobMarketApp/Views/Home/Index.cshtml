@@ -1,0 +1,88 @@
+﻿@model JobMarketApp.Models.DashboardViewModel
+
+<div class="container mt-5">
+    <h2 class="mb-4">Job Market Dashboard</h2>
+
+    <div class="row text-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h4>Companies</h4>
+                <p class="display-6">@Model.CompaniesCount</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h4>Job Offers</h4>
+                <p class="display-6">@Model.JobOffersCount</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h4>Technologies</h4>
+                <p class="display-6">@Model.TechnologiesCount</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row">
+        <div class="col-lg-8">
+            <h3>Latest Job Offers</h3>
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Company</th>
+                        <th>Salary Min</th>
+                        <th>Salary Max</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var offer in Model.LatestOffers)
+                    {
+                        <tr>
+                            <td>@offer.Title</td>
+                            <td>@offer.Company?.Name</td>
+                            <td>@offer.SalaryMin</td>
+                            <td>@offer.SalaryMax</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-lg-4">
+            <h3 class="text-center">Job Levels</h3>
+            <div style="max-width: 300px; margin: 0 auto;">
+                <canvas id="levelsChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const levelLabels = @Html.Raw(Json.Serialize(Model.LevelDistribution.Keys));
+        const levelValues = @Html.Raw(Json.Serialize(Model.LevelDistribution.Values));
+
+        new Chart(document.getElementById('levelsChart'), {
+            type: 'pie',
+            data: {
+                labels: levelLabels,
+                datasets: [{
+                    label: 'Offers count',
+                    data: levelValues,
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+</div>

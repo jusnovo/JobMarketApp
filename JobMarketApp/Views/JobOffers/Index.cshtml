@@ -1,0 +1,127 @@
+﻿@model IEnumerable<JobMarketApp.Models.JobOffer>
+
+@{
+    ViewData["Title"] = "Job Offers";
+}
+
+<h1>Job Offers</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <form asp-action="Import" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-warning">
+            Import from Adzuna
+        </button>
+    </form>
+
+    <p>
+        <a class="btn btn-success" asp-action="Create">Create New</a>
+    </p>
+}
+
+@{
+    var favourites = ViewData["Favourites"] as List<int> ?? new List<int>();
+}
+
+<div class="table-clean">
+    <table class="table table-striped align-middle" style="table-layout: fixed;">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Level</th>
+            <th>Description</th>
+            <th>Salary Min</th>
+            <th>Salary Max</th>
+            <th>Company</th>
+            <th>Technologies</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Level</td>
+
+                <td>
+                    @(item.Description?.Length > 200
+                                    ? item.Description.Substring(0, 200) + "…"
+                                    : item.Description)
+                </td>
+
+                <td>
+                    @if (item.SalaryMin.HasValue)
+                    {
+                        @($"{item.SalaryMin.Value}")
+                    }
+                    else
+                    {
+                        <span class="text-muted">No data</span>
+                    }
+                </td>
+
+                <td>
+                    @if (item.SalaryMax.HasValue)
+                    {
+                        @($"{item.SalaryMax.Value}")
+                    }
+                    else
+                    {
+                        <span class="text-muted">No data</span>
+                    }
+                </td>
+
+                <td>@item.Company?.Name</td>
+                
+                <td>
+                
+                @if (item.Technologies != null && item.Technologies.Any())
+                {
+                    foreach (var tech in item.Technologies)
+                    {
+                        <span class="badge bg-secondary me-1">@tech.Name</span>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">None</span>
+                }
+                </td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
+                    else if (User.Identity.IsAuthenticated && User.IsInRole("User"))
+                    {
+                        @if (favourites.Contains(item.Id))
+                        {
+                                <form asp-controller="Favourites" asp-action="Delete" asp-route-jobOfferId="@item.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                            ❤️ Remove from favourites
+                            </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-controller="Favourites" asp-action="Add" asp-route-jobOfferId="@item.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                            🤍 Add to favourites
+                            </button>
+                            </form>
+                    }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+    </table>
+</div>

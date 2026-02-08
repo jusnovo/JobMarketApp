@@ -1,0 +1,51 @@
+﻿@model IEnumerable<JobMarketApp.Models.FavouriteOffer>
+
+<h2>Your Favourite Offers</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No favourites yet.
+        <a asp-controller="JobOffers" asp-action="Index">Browse Offers</a>
+    </div>
+}
+else
+{
+    <table class="table table-striped align-middle mt-3">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Salary Min</th>
+                <th>Salary Max</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fav in Model)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="JobOffers" asp-action="Details" asp-route-id="@fav.JobOfferId">
+                            @fav.JobOffer.Title
+                        </a>
+                    </td>
+
+                    <td>@fav.JobOffer.Company?.Name</td>
+
+                    <td>@fav.JobOffer.SalaryMin</td>
+                    <td>@fav.JobOffer.SalaryMax</td>
+
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@fav.Id" method="post" style="display:inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                Remove
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

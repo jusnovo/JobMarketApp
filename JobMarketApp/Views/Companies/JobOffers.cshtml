@@ -1,0 +1,44 @@
+﻿@model JobMarketApp.Models.Company
+
+<h2>@Model.Name – Job Offers</h2>
+
+@if (Model.JobOffers == null || !Model.JobOffers.Any())
+{
+    <p>No job offers for this company.</p>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Salary Min</th>
+                <th>Salary Max</th>
+                <th>Technologies</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var offer in Model.JobOffers)
+            {
+                <tr>
+                    <td>@offer.Title</td>
+                    <td>@offer.SalaryMin</td>
+                    <td>@offer.SalaryMax</td>
+                    <td>
+                        @if (offer.Technologies != null)
+                        {
+                            foreach (var t in offer.Technologies)
+                            {
+                                <span class="badge bg-secondary me-1">@t.Name</span>
+                            }
+                        }
+                    </td>
+                    <td>
+                        <a asp-controller="JobOffers" asp-action="Details" asp-route-id="@offer.Id">Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

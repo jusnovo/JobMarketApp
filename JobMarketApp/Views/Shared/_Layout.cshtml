@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - JobMarketApp</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/JobMarketApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg" style="background-color: #F5E8AA;">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="/" style="color:#252650; font-weight:700; font-size:1.3rem; text-decoration:none;">JobMarketApp</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" style="color: #252650; font-weight: 600;" href="/">Dashboard</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" style="color: #252650; font-weight: 600;" href="/JobOffers">Job Offers</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" style="color: #252650; font-weight: 600;" href="/Companies">Companies</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" style="color: #252650; font-weight: 600;" href="/Technologies">Technologies</a>
+                        </li>
+                        
+                        @if (User.IsInRole("User"))
+                        {
+                            <li class="nav-item">
+                            <a class="nav-link" style="color: #252650; font-weight: 600;" asp-controller="Favourites" asp-action="Index">
+                                Favourite Offers
+                            </a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text me-3" style="color:#252650; font-weight:600;">
+                                    Hello, @User.Identity.Name
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form method="post" asp-area="Identity" asp-page="/Account/Logout">
+                                <button type="submit" class="btn" style="background-color:#252650; color:white;">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn" style="background-color:#252650; color:white;"asp-area="Identity" asp-page="/Account/Login">Login</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="btn" style="background-color:#252650; color:white;"asp-area="Identity" asp-page="/Account/Register">Register</a>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    </header>
+    <div class="page-container py-4 px-5">
+        <main role="main" class="page-content">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - JobMarketApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
